@@ -107,20 +107,20 @@ void main() {
         )
         .first;
     await tester.scrollUntilVisible(
-      find.text('Alliances Butin'),
-      400,
-      scrollable: bonusScroll,
-    );
-    expect(find.textContaining('Alliances Butin'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
       find.byKey(const Key('bonus-p0-color-plus')),
-      500,
+      400,
       scrollable: bonusScroll,
     );
     expect(find.textContaining('Davy Jones'), findsWidgets);
     expect(find.textContaining('14 couleur'), findsWidgets);
     await tester.tap(find.byKey(const Key('bonus-p0-color-plus')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Alliances Butin'),
+      400,
+      scrollable: bonusScroll,
+    );
+    expect(find.textContaining('Alliances Butin'), findsOneWidget);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('play-next')));
     await tester.pumpAndSettle();

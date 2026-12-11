@@ -25,54 +25,68 @@ class _BonusPhaseState extends State<BonusPhase> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      key: const Key('bonus-list'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          _header(),
-          style: const TextStyle(color: AppTheme.muted, height: 1.35),
+        Material(
+          color: AppTheme.surface,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+            child: _playerPicker(),
+          ),
         ),
-        if (game.expansions.tigressNotes) ...[
-          const SizedBox(height: 8),
-          const Text(
-            'Tigresse / Scary Mary : comptez-les comme pirates seulement '
-            'si elles ont été jouées en pirate (pas en fuite).',
-            style: TextStyle(color: AppTheme.accent, fontSize: 13, height: 1.35),
-          ),
-        ],
-        const SizedBox(height: 10),
-        _playerPicker(),
-        if (game.expansions.rascalWager) ...[
-          const SizedBox(height: 12),
-          _sectionTitle('Pari Rascal'),
-          const SizedBox(height: 4),
-          const Text(
-            '0 / 10 / 20. Gagné seulement si la mise est exacte, perdu sinon.',
-            style: TextStyle(color: AppTheme.muted, fontSize: 12),
-          ),
-          const SizedBox(height: 8),
-          _wagerCard(_selectedPlayer),
-        ],
-        if (game.expansions.loot) ...[
-          const SizedBox(height: 8),
-          _lootCard(),
-        ],
-        if (_showCaptures) ...[
-          const SizedBox(height: 8),
-          if (!_eligible(_selectedPlayer))
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: Text(
-                'Ce joueur n\'est pas éligible : en mode classique, les bonus '
-                'de capture demandent une enchère exacte'
-                ' (ou un écart de 1 en Rascal chevrotine).',
-                style: TextStyle(color: AppTheme.muted),
+        const Divider(height: 1, color: AppTheme.cardBorder),
+        Expanded(
+          child: ListView(
+            key: const Key('bonus-list'),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            children: [
+              Text(
+                _header(),
+                style: const TextStyle(color: AppTheme.muted, height: 1.35),
               ),
-            )
-          else
-            _captureCard(_selectedPlayer),
-        ],
+              if (game.expansions.tigressNotes) ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'Tigresse / Scary Mary : comptez-les comme pirates seulement '
+                  'si elles ont été jouées en pirate (pas en fuite).',
+                  style: TextStyle(
+                      color: AppTheme.accent, fontSize: 13, height: 1.35),
+                ),
+              ],
+              if (game.expansions.rascalWager) ...[
+                const SizedBox(height: 12),
+                _sectionTitle('Pari Rascal'),
+                const SizedBox(height: 4),
+                const Text(
+                  '0 / 10 / 20. Gagné seulement si la mise est exacte, perdu sinon.',
+                  style: TextStyle(color: AppTheme.muted, fontSize: 12),
+                ),
+                const SizedBox(height: 8),
+                _wagerCard(_selectedPlayer),
+              ],
+              if (_showCaptures) ...[
+                const SizedBox(height: 8),
+                if (!_eligible(_selectedPlayer))
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      'Ce joueur n\'est pas éligible : en mode classique, les bonus '
+                      'de capture demandent une enchère exacte'
+                      ' (ou un écart de 1 en Rascal chevrotine).',
+                      style: TextStyle(color: AppTheme.muted),
+                    ),
+                  )
+                else
+                  _captureCard(_selectedPlayer),
+              ],
+              if (game.expansions.loot) ...[
+                const SizedBox(height: 8),
+                _lootCard(),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }
