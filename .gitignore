@@ -44,3 +44,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 artifacts/
+
+# Release signing. Never commit the keystore or its passwords.
+*.jks
+*.keystore
+key.properties
+android/key.properties
